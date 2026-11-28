@@ -74,8 +74,7 @@ example : actual ≠ expected := by decide
         theorem="wiring_refines",
         witness="""
 set_option maxRecDepth 32768
-def before : State := {initial with base_q := (encode 17).setWidth 208,
-  outer_q := (encode 34).setWidth 208, depth_q := 1}
+def before : State := ⟨(encode 17).setWidth 208, (encode 34).setWidth 208, 0, 1, 0, 0, 0⟩
 def readLive : Inputs := ⟨0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0⟩
 def actual := Net.calibration_vault before readLive
 def expected := step before readLive

@@ -20,18 +20,12 @@ def cal_encode («data» : BitVec 8) : BitVec 13 :=
   let w11 : BitVec 1 := (BitVec.extractLsb' 4 1 «data») ^^^ (BitVec.extractLsb' 5 1 «data»)
   let w12 : BitVec 1 := w11 ^^^ (BitVec.extractLsb' 6 1 «data»)
   let w13 : BitVec 1 := w12 ^^^ (BitVec.extractLsb' 7 1 «data»)
-  let w14 : BitVec 1 := w3 ^^^ w7
-  let w15 : BitVec 1 := w14 ^^^ (BitVec.extractLsb' 0 1 «data»)
-  let w16 : BitVec 1 := w15 ^^^ w10
-  let w17 : BitVec 1 := w16 ^^^ (BitVec.extractLsb' 1 1 «data»)
-  let w18 : BitVec 1 := w17 ^^^ (BitVec.extractLsb' 2 1 «data»)
-  let w19 : BitVec 1 := w18 ^^^ (BitVec.extractLsb' 3 1 «data»)
-  let w20 : BitVec 1 := w19 ^^^ w13
-  let w21 : BitVec 1 := w20 ^^^ (BitVec.extractLsb' 4 1 «data»)
-  let w22 : BitVec 1 := w21 ^^^ (BitVec.extractLsb' 5 1 «data»)
-  let w23 : BitVec 1 := w22 ^^^ (BitVec.extractLsb' 6 1 «data»)
-  let w24 : BitVec 1 := w23 ^^^ (BitVec.extractLsb' 7 1 «data»)
-  (w24 ++ (BitVec.extractLsb' 4 4 «data») ++ w13 ++ (BitVec.extractLsb' 1 3 «data») ++ w10 ++ (BitVec.extractLsb' 0 1 «data») ++ w7 ++ w3)
+  let w14 : BitVec 1 := (BitVec.extractLsb' 0 1 «data») ^^^ (BitVec.extractLsb' 1 1 «data»)
+  let w15 : BitVec 1 := (BitVec.extractLsb' 2 1 «data») ^^^ (BitVec.extractLsb' 4 1 «data»)
+  let w16 : BitVec 1 := w14 ^^^ w15
+  let w17 : BitVec 1 := (BitVec.extractLsb' 5 1 «data») ^^^ (BitVec.extractLsb' 7 1 «data»)
+  let w18 : BitVec 1 := w16 ^^^ w17
+  (w18 ++ (BitVec.extractLsb' 4 4 «data») ++ w13 ++ (BitVec.extractLsb' 1 3 «data») ++ w10 ++ (BitVec.extractLsb' 0 1 «data») ++ w7 ++ w3)
 
 def cal_decode («code» : BitVec 13) : BitVec 8 × BitVec 2 :=
   let w0 : BitVec 1 := (BitVec.extractLsb' 0 1 «code») ^^^ (BitVec.extractLsb' 1 1 «code»)

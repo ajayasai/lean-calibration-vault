@@ -5,8 +5,9 @@ module cal_encode(input wire [7:0] data, output wire [12:0] code);
     wire p4 = data[1] ^ data[2] ^ data[3] ^ data[7];
     wire p8 = data[4] ^ data[5] ^ data[6] ^ data[7];
     wire [11:0] low = {data[7:4], p8, data[3:1], p4, data[0], p2, p1};
-    wire overall = low[0] ^ low[1] ^ low[2] ^ low[3] ^ low[4] ^ low[5] ^
-                   low[6] ^ low[7] ^ low[8] ^ low[9] ^ low[10] ^ low[11];
+    // Expanding the four parity equations cancels the bits in positions 7 and 11.
+    // Generate overall parity directly from the remaining six payload bits.
+    wire overall = ((data[0] ^ data[1]) ^ (data[2] ^ data[4])) ^ (data[5] ^ data[7]);
     assign code = {overall, low};
 endmodule
 
