@@ -1,4 +1,5 @@
 import Vault.Atomic
+import Vault.IsolationTrace
 import Vault.Refinement
 import Vault.ResponseTrace
 import Vault.Transactions

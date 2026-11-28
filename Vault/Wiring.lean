@@ -33,7 +33,7 @@ private theorem operandB_mux (s : State) (i : Inputs) :
 theorem wiring_refines (s : State) (i : Inputs) :
     Net.link encode decode eval queue row s i = step s i := by
   simp only [Net.link, step, packPlane, updateWord, acceptedAction, responseQueue,
-    command, operandA_mux, operandB_mux, working, muxRead, readAt, wire_eq]
-  rfl
+    command, operandA_mux, operandB_mux, working, muxRead, readAt, wire_eq,
+    BitVec.reduceToNat, Nat.reduceMul]
 
 end Vault
